@@ -3,6 +3,21 @@
 > 집 PC의 Claude Code에서 이 저장소를 연 뒤 **"HANDOFF.md 읽고 이어서 하자"** 라고 말하면 된다.
 > 마지막 업데이트: 2026-12-11
 
+## 0. 처음 시작하기 (새 PC, VS Code 없어도 됨)
+
+1. 설치 (처음 한 번만)
+   - Git : https://git-scm.com (설치 후 Git Bash 사용 가능)
+   - Node.js LTS : https://nodejs.org
+   - Claude Code : 터미널에서 `npm install -g @anthropic-ai/claude-code` (또는 Claude 데스크톱 앱)
+2. 저장소 받기 (비공개 저장소라 개인 GitHub 계정 로그인 필요)
+   ```bash
+   git clone https://github.com/leetaewoo123/appautoqa.git
+   cd appautoqa
+   claude
+   ```
+3. Claude Code에서 **"HANDOFF.md 읽고 예외 케이스 분석 이어서 하자"** 라고 말하기
+4. 폰 분석에 필요한 Python, adb 설치는 아래 6번 참고 (Claude Code에 도와달라고 해도 됨)
+
 ## 1. 프로젝트 한 줄 요약
 
 메가커피 Android 앱의 주문 흐름(메뉴 선택 → 옵션 선택 → 장바구니 담기)을 테스트 설계하고,
