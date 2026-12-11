@@ -3,13 +3,14 @@
 > 집 PC의 Claude Code에서 이 저장소를 연 뒤 **"HANDOFF.md 읽고 이어서 하자"** 라고 말하면 된다.
 > 마지막 업데이트: 2026-12-11
 
-## 0. 처음 시작하기 (새 PC, VS Code 없어도 됨)
+## 0. 처음 시작하기 (아무것도 설치되지 않은 Windows PC 기준, VS Code 없어도 됨)
 
-1. 설치 (처음 한 번만)
-   - Git : https://git-scm.com (설치 후 Git Bash 사용 가능)
-   - Node.js LTS : https://nodejs.org
-   - Claude Code : 터미널에서 `npm install -g @anthropic-ai/claude-code` (또는 Claude 데스크톱 앱)
-2. 저장소 받기 (비공개 저장소라 개인 GitHub 계정 로그인 필요)
+1. 설치 (처음 한 번만, 순서대로)
+   - Git : https://git-scm.com → 기본 옵션으로 설치 (Git Bash가 같이 설치됨)
+   - Node.js LTS : https://nodejs.org → 기본 옵션으로 설치
+   - Claude Code : **Git Bash**를 열고 `npm install -g @anthropic-ai/claude-code` (또는 Claude 데스크톱 앱)
+     - 처음 `claude` 실행 시 Claude 계정 로그인 필요
+2. 저장소 받기 — Git Bash에서 실행. 비공개 저장소라 처음에 GitHub 로그인 창이 뜨면 **개인 계정(leetaewoo123)** 으로 로그인
    ```bash
    git clone https://github.com/leetaewoo123/appautoqa.git
    cd appautoqa
@@ -83,8 +84,12 @@
 
 1. Node.js 설치 후 `npm install` (문서 재생성용: exceljs, playwright)
    - PDF 생성에 브라우저가 필요하면 `npx playwright install chromium`
-2. Android platform-tools(adb) 설치 → 단말 USB 디버깅 켜고 연결 → `adb devices`로 확인
-3. Python 3 (단말 탐색 도구용)
+2. Android platform-tools(adb) : https://developer.android.com/tools/releases/platform-tools
+   → 압축 해제 (예: `C:\platform-tools`) → 시스템 환경 변수 PATH에 추가
+   - 삼성 단말이 인식 안 되면 Samsung Android USB Driver 설치
+   - 단말: 설정 → 휴대전화 정보 → 소프트웨어 정보 → 빌드번호 7번 탭(개발자 모드) → 개발자 옵션 → USB 디버깅 켜기
+   - USB 연결 후 단말에 뜨는 "USB 디버깅 허용" 승인 → `adb devices`에 `device`로 보이면 성공
+3. Python 3 : https://www.python.org → 설치 시 **"Add python.exe to PATH" 체크** (단말 탐색 도구용)
 4. 자동화 단계에서: `npm i -g appium` → `appium driver install uiautomator2`
 
 ### 단말 탐색 도구 (`tools/`)
