@@ -1,0 +1,16 @@
+{
+  "name": "appautoqa",
+  "version": "0.1.0",
+  "private": true,
+  "description": "카페 주문 앱(메가커피) 주문 흐름 테스트 설계 및 Appium 자동화 포트폴리오",
+  "scripts": {
+    "docs:excel": "node docs/build-excel.js",
+    "docs:pdf": "node docs/build-pdf.js",
+    "docs": "npm run docs:excel && npm run docs:pdf"
+  },
+  "devDependencies": {
+    "exceljs": "4.4.0",
+    "playwright": "1.65.2"
+  },
+  "license": "MIT"
+}
