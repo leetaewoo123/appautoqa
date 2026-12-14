@@ -98,6 +98,8 @@
 bash tools/dump.sh 이름          # 현재 화면의 텍스트/버튼 목록 출력 (.explore/에 저장)
 python tools/tap.py "담기"       # 텍스트로 찾아 탭 (금지 문구가 있으면 탭을 거부)
 python tools/tap.py "토핑" 0 --contains
+python tools/tap.py --xy 120 212 --expect "옵션 선택"   # 좌표 탭은 화면 문구 확인 필수
 ```
 
+- tap.py는 메가커피 앱 화면이 아니면 탭하지 않는다. **화면 확인 없이 좌표를 연달아 누르지 않는다** (2026-12-14 다른 앱이 열린 사고 이후 규칙).
 - Git Bash에서 adb로 `/sdcard` 경로를 쓸 때는 `MSYS_NO_PATHCONV=1`이 필요하다 (스크립트에 포함됨).
