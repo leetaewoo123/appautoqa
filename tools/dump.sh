@@ -1,6 +1,6 @@
 # 현재 화면 UI 트리를 덤프해 요약 출력 + 스크린샷 저장. 사용: bash tools/dump.sh <이름>
 export MSYS_NO_PATHCONV=1
-S="$(cd "$(dirname "$0")/.." && pwd)/.explore"; mkdir -p "$S"   # 캡처에 개인정보가 있을 수 있어 gitignore 폴더에 저장
+S="$(cd "$(dirname "$0")/.." && (pwd -W 2>/dev/null || pwd))/.explore"; mkdir -p "$S"   # 캡처에 개인정보가 있을 수 있어 gitignore 폴더에 저장
 adb shell uiautomator dump /sdcard/u.xml >/dev/null && adb pull /sdcard/u.xml "$S/$1.xml" >/dev/null && adb shell rm /sdcard/u.xml
 adb exec-out screencap -p > "$S/$1.png"
 python - "$S/$1.xml" <<'PY'
