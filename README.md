@@ -5,7 +5,7 @@
 
 - 대상 앱 : 메가커피 Android 앱 (v2.1.3)
 - 테스트 단말 : SM-S928N (Android 17)
-- 자동화 도구 : Appium (UiAutomator2) + WebdriverIO + TypeScript
+- 자동화 도구 : Appium (UiAutomator2) + Python + pytest
 
 ## 테스트 범위
 

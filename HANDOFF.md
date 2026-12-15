@@ -47,7 +47,7 @@
 
 ### 3-1. 자동화 저장소 구현 ← 다음 작업
 
-- Appium(UiAutomator2) + WebdriverIO + TypeScript, Screen Object 패턴.
+- Appium(UiAutomator2) + Python + pytest (Appium-Python-Client), Screen Object 패턴. `tools/tap.py`의 안전장치(메가커피 화면 확인, 금지 버튼 차단)를 자동화 코드로 옮긴다.
 - 테스트 이름에 TC ID 포함 (설계서 TC ↔ 스크립트 1:1).
 - 메뉴명/옵션명/가격은 테스트 데이터로 분리. 매장명은 `.env`.
 - 금지 버튼 클릭 차단 가드, 테스트 종료 시 테스트가 담은 상품만 삭제.
