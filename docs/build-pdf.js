@@ -1,10 +1,10 @@
 // portfolio.html + tc-data.js → PDF (가로 A4)
-// HTML의 <!--TC_PAGES--> / <!--AUTO_TABLE--> / <!--RESULT_TABLE--> 자리에 데이터로 만든 표를 넣는다
+// HTML의 <!--TC_PAGES--> / <!--AUTO_TABLE--> / <!--RESULT_TABLE--> / <!--ISSUE_TABLE--> 자리에 데이터로 만든 표를 넣는다
 const fs = require('fs');
 const path = require('path');
 const { pathToFileURL } = require('url');
 const { chromium } = require('playwright');
-const { ENV, TCS, AUTO, RESULTS, verdictOf } = require('./tc-data');
+const { ENV, TCS, AUTO, RESULTS, ISSUES, verdictOf } = require('./tc-data');
 
 const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br>');
 const resultCell = (r) => (r === 'PASS' ? '<td class="pass">PASS</td>' : r === 'FAIL' ? '<td class="fail">FAIL</td>' : '<td class="na"></td>');
@@ -69,12 +69,24 @@ ${rows}
     <p class="note">결과 : 수행 ${done.length}건 / PASS ${pass}건 / FAIL ${done.length - pass}건 (전체 ${TCS.length}건)</p>`;
 }
 
+// 이슈 상세: 이슈 1건 = 항목/내용 2열 표
+function issueTable() {
+  return ISSUES.map((it) => {
+    const rows = [
+      ['이슈 ID', `${it.id} ${it.title}`], ['분류', it.type], ['심각도', it.severity], ['관련 TC / 리스크', `${it.tc} / ${it.risk}`],
+      ['재현 경로', it.steps], ['기대 결과', it.expected], ['실제 결과', it.actual], ['판단 근거', it.basis], ['후속 조치', it.followup],
+    ].map(([k, v]) => `<tr><th style="width:16%">${k}</th><td>${esc(v)}</td></tr>`).join('\n');
+    return `<table>\n${rows}\n    </table>`;
+  }).join('\n');
+}
+
 (async () => {
   const src = fs.readFileSync(path.join(__dirname, 'portfolio.html'), 'utf8');
   const html = src
     .replace('<!--TC_PAGES-->', TCS.map(tcPage).join('\n\n'))
     .replace('<!--AUTO_TABLE-->', autoTable())
-    .replace('<!--RESULT_TABLE-->', resultTable());
+    .replace('<!--RESULT_TABLE-->', resultTable())
+    .replace('<!--ISSUE_TABLE-->', issueTable());
   const built = path.join(__dirname, '.portfolio.built.html');
   fs.writeFileSync(built, html);
 

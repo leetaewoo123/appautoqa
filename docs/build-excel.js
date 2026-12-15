@@ -2,7 +2,7 @@
 // 데이터는 tc-data.js 하나에서 읽는다 (PDF와 공통)
 const path = require('path');
 const ExcelJS = require('exceljs');
-const { ENV, TCS, AUTO, RESULTS, verdictOf } = require('./tc-data');
+const { ENV, TCS, AUTO, RESULTS, ISSUES, verdictOf } = require('./tc-data');
 
 const FONT = { name: '맑은 고딕', size: 9 };
 const fill = (argb) => ({ type: 'pattern', pattern: 'solid', fgColor: { argb } });
@@ -104,11 +104,26 @@ function addAutomationSheet(wb) {
   for (const a of [`A${n}`, `A${n + 1}`]) ws.getCell(a).font = FONT;
 }
 
+// 발견 이슈 시트: 이슈 1건 = 1행
+function addIssueSheet(wb) {
+  const ws = wb.addWorksheet('이슈', { views: [{ showGridLines: false }] });
+  ws.columns = [7, 26, 16, 11, 16, 7, 34, 28, 40, 40, 40].map((width) => ({ width }));
+  header(ws, ['이슈 ID', '제목', '분류', '심각도', '관련 TC', '리스크', '재현 경로', '기대 결과', '실제 결과', '판단 근거', '후속 조치']);
+  ISSUES.forEach((it, i) => {
+    const row = ws.getRow(2 + i);
+    [it.id, it.title, it.type, it.severity, it.tc, it.risk, it.steps, it.expected, it.actual, it.basis, it.followup].forEach((v, j) => {
+      const c = row.getCell(j + 1); c.value = v; style(c, { center: j === 0 || j === 3 || j === 5 });
+    });
+    row.height = 75;
+  });
+}
+
 (async () => {
   const wb = new ExcelJS.Workbook();
   TCS.forEach((tc) => addTcSheet(wb, tc));
   addSummarySheet(wb);
   addAutomationSheet(wb);
+  addIssueSheet(wb);
   const out = path.join(__dirname, '메가커피_주문_테스트케이스.xlsx');
   await wb.xlsx.writeFile(out);
   console.log('저장:', out);
