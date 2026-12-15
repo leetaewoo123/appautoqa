@@ -7,6 +7,8 @@
 - 테스트 단말 : SM-S928N (Android 17)
 - 자동화 도구 : Appium (UiAutomator2) + Python + pytest
 
+![테스트 수행 결과](docs/images/test-result.png)
+
 ## 테스트 범위
 
 | 포함 | 제외 |
