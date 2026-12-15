@@ -68,9 +68,26 @@
 ## 운영 앱 테스트를 위한 안전장치
 
 - 누르는 버튼은 **담기**까지만 허용합니다. 주문하기, 결제, 선물하기 등의 버튼은 누르기 전에 차단합니다.
+  텍스트로 찾아 누르든 위치로 누르든 모든 탭이 같은 검사를 거칩니다. ([core/app.py](core/app.py))
 - 메가커피 앱 화면이 아니면 아무것도 누르지 않습니다.
-- 테스트가 끝나면 테스트가 담은 상품만 삭제해서 장바구니를 원래 상태로 돌려놓습니다.
+- 실행 시작 시 장바구니가 비어 있지 않으면 사용자가 담은 상품일 수 있으므로 아무것도 지우지 않고 중단합니다.
+  비어 있음을 확인한 뒤에는 각 TC가 끝날 때 테스트가 담은 상품만 삭제합니다.
 - 매장 정보는 코드에 쓰지 않고 환경 변수(`.env`)로 관리합니다.
+
+## 자동화 구조
+
+```
+core/      app.py     안전장치가 들어간 드라이버 래퍼 (화면 확인, 금지 영역 차단)
+           screen.py  화면 파싱 (Compose UI라 resource-id 대신 텍스트와 위치로 요소를 찾음)
+           steps.py   TC 스텝별 결과 기록 → docs/results.json
+screens/   menu.py, option.py, cart.py, popup.py   화면 단위 Screen Object
+data/      menu.py    메뉴, 옵션, 가격, 안내 문구 (시즌별로 바뀌는 값은 코드와 분리)
+tests/     test_tc_order_01 ~ 10   설계서 TC와 1:1, 스텝 번호도 설계서와 같음
+```
+
+- 스텝 안의 검증이 실패해도 다음 스텝을 계속 진행하고, 끝난 뒤 실패한 스텝을 모아서 알립니다.
+  한 스텝의 결함 때문에 나머지 스텝을 검증하지 못하는 일을 막기 위해서입니다.
+- 실행이 끝나면 스텝별 PASS/FAIL이 `docs/results.json`에 기록되고, `npm run docs`로 설계서(PDF, 엑셀)의 결과 칸이 채워집니다.
 
 ## 상세 문서
 
@@ -79,4 +96,28 @@
 
 ## 실행 방법
 
-자동화 구현 후 추가 예정
+준비물 : Android 단말(USB 디버깅), Node.js, Python 3.12 이상
+
+```bash
+# Appium 서버와 Android 드라이버
+npm install -g appium
+appium driver install uiautomator2
+
+# Python 패키지
+python -m venv .venv
+.venv/Scripts/activate        # macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+
+# 환경 설정: .env.example을 복사해 단말 시리얼과 테스트 매장 이름을 입력
+cp .env.example .env
+
+# 실행 (다른 터미널에서 appium 서버를 먼저 실행)
+# ANDROID_HOME은 platform-tools 폴더의 상위 폴더 (예: adb가 C:\platform-tools에 있으면 C:\)
+appium
+pytest                          # 전체
+pytest tests/test_tc_order_02_quantity_limit.py   # TC 1개
+
+# 결과를 설계서에 반영
+npm install
+npm run docs
+```

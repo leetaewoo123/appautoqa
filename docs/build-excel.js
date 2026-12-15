@@ -2,7 +2,7 @@
 // 데이터는 tc-data.js 하나에서 읽는다 (PDF와 공통)
 const path = require('path');
 const ExcelJS = require('exceljs');
-const { ENV, TCS, AUTO, RESULTS, ISSUES, verdictOf } = require('./tc-data');
+const { ENV, TCS, AUTO, RESULTS, ISSUES, verdictOf, overallOf: overall, noteOf } = require('./tc-data');
 
 const FONT = { name: '맑은 고딕', size: 9 };
 const fill = (argb) => ({ type: 'pattern', pattern: 'solid', fgColor: { argb } });
@@ -20,12 +20,6 @@ function style(cell, { bold = false, bg, center = false, color } = {}) {
 }
 function header(ws, titles) {
   titles.forEach((h, i) => { const c = ws.getRow(1).getCell(i + 1); c.value = h; style(c, { bold: true, bg: GRAY, center: true }); });
-}
-// TC 전체 결과: 모든 스텝 결과가 있으면 PASS/FAIL, 없으면 미수행
-function overall(id) {
-  const r = RESULTS[id];
-  if (!r || !r.steps || r.steps.length === 0 || r.steps.some((s) => !s)) return '미수행';
-  return r.steps.includes('FAIL') ? 'FAIL' : 'PASS';
 }
 
 // TC 시트: 테스트 환경 블록 + TC 표 (원본 캡처와 같은 배치)
@@ -67,7 +61,7 @@ function addSummarySheet(wb) {
     const verdict = verdictOf(tc.id);
     const r = RESULTS[tc.id] || {};
     const result = overall(tc.id);
-    const row = [tc.id, tc.name, verdict, r.date || '-', r.tester || '-', result, ''];
+    const row = [tc.id, tc.name, verdict, r.date || '-', r.tester || '-', result, noteOf(tc.id)];
     row.forEach((v, j) => {
       const c = ws.getRow(2 + i).getCell(j + 1); c.value = v;
       const rs = RESULT_STYLE[result];

@@ -4,16 +4,11 @@ const fs = require('fs');
 const path = require('path');
 const { pathToFileURL } = require('url');
 const { chromium } = require('playwright');
-const { ENV, TCS, AUTO, RESULTS, ISSUES, verdictOf } = require('./tc-data');
+const { ENV, TCS, AUTO, RESULTS, ISSUES, verdictOf, overallOf: overall, noteOf } = require('./tc-data');
 
 const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br>');
 const resultCell = (r) => (r === 'PASS' ? '<td class="pass">PASS</td>' : r === 'FAIL' ? '<td class="fail">FAIL</td>' : '<td class="na"></td>');
 const verdictCell = (v) => `<td class="${v === '자동화' ? 'auto' : 'manual'}">${v}</td>`;
-const overall = (id) => {
-  const r = RESULTS[id];
-  if (!r || !r.steps || r.steps.length === 0 || r.steps.some((s) => !s)) return '미수행';
-  return r.steps.includes('FAIL') ? 'FAIL' : 'PASS';
-};
 
 // TC 1건 = 슬라이드 1장 (원본과 같은 배치: 환경 표 + TC 표)
 function tcPage(tc, idx) {
@@ -58,7 +53,7 @@ function resultTable() {
     const r = RESULTS[tc.id] || {};
     const o = overall(tc.id);
     const cls = o === 'PASS' ? 'pass' : o === 'FAIL' ? 'fail' : 'na';
-    return `<tr><td class="c">${tc.id}</td><td class="c">${esc(tc.name)}</td>${verdictCell(verdictOf(tc.id))}<td class="c">${r.date || '-'}</td><td class="c">${r.tester || '-'}</td><td class="${cls}">${o}</td><td></td></tr>`;
+    return `<tr><td class="c">${tc.id}</td><td class="c">${esc(tc.name)}</td>${verdictCell(verdictOf(tc.id))}<td class="c">${r.date || '-'}</td><td class="c">${r.tester || '-'}</td><td class="${cls}">${o}</td><td>${esc(noteOf(tc.id))}</td></tr>`;
   }).join('\n');
   const done = TCS.filter((t) => overall(t.id) !== '미수행');
   const pass = done.filter((t) => overall(t.id) === 'PASS').length;

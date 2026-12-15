@@ -124,9 +124,20 @@ const AUTO = [
   ['TC-ORDER-12', '품절 메뉴', null, null, null, null, '수동', '품절 메뉴가 매장 재고에 따라 매번 달라 테스트 데이터를 고정할 수 없음'],
 ];
 
-// 실행 결과: { 'TC-ORDER-01': { date: '2026.12.20', tester: '이태우', steps: ['PASS', ...] } }
-// 자동화(또는 수동) 실행 후 기입한다. 비어 있으면 '미수행'으로 표시된다.
-const RESULTS = {};
+// 실행 결과: { 'TC-ORDER-01': { date: '2026.12.20', tester: '자동화', steps: ['PASS', ...] } }
+// pytest 실행이 끝나면 docs/results.json에 자동으로 기록된다. 없으면 '미수행'으로 표시된다.
+// 수동 TC 결과는 results.json에 같은 형식으로 직접 기입한다.
+const RESULTS_FILE = require('path').join(__dirname, 'results.json');
+const RESULTS = require('fs').existsSync(RESULTS_FILE) ? JSON.parse(require('fs').readFileSync(RESULTS_FILE, 'utf8')) : {};
+
+// TC 전체 결과: FAIL 스텝이 하나라도 있으면 FAIL, 모든 스텝이 PASS면 PASS, 그 외(일부만 수행)는 미수행
+const overallOf = (id) => {
+  const r = RESULTS[id];
+  const total = TCS.find((t) => t.id === id).steps.length;
+  if (!r || !r.steps || r.steps.length === 0) return '미수행';
+  if (r.steps.includes('FAIL')) return 'FAIL';
+  return r.steps.length === total && r.steps.every((s) => s === 'PASS') ? 'PASS' : '미수행';
+};
 
 // 사전 탐색에서 발견한 이슈. 요구사항 명세가 없어 판단 기준(oracle)을 함께 기록한다.
 const ISSUES = [
@@ -141,4 +152,7 @@ const ISSUES = [
 
 const verdictOf = (id) => AUTO.find((a) => a[0] === id)[6];
 
-module.exports = { ENV, TCS, AUTO, RESULTS, ISSUES, verdictOf };
+// 수행 결과 요약의 비고: 관련 이슈 (예: 'I-01 결함 의심 (요구사항 확인 필요)')
+const noteOf = (id) => ISSUES.filter((it) => it.tc.startsWith(id)).map((it) => `${it.id} ${it.type}`).join(', ');
+
+module.exports = { ENV, TCS, AUTO, RESULTS, ISSUES, verdictOf, overallOf, noteOf };

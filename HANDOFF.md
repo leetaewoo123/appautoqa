@@ -45,12 +45,19 @@
 
 ## 3. 다음 할 일
 
-### 3-1. 자동화 저장소 구현 ← 다음 작업
+### 3-1. 자동화 구현 — 완료, 단말 실행 완료 (2026-12-15)
 
-- Appium(UiAutomator2) + Python + pytest (Appium-Python-Client), Screen Object 패턴. `tools/tap.py`의 안전장치(메가커피 화면 확인, 금지 버튼 차단)를 자동화 코드로 옮긴다.
-- 테스트 이름에 TC ID 포함 (설계서 TC ↔ 스크립트 1:1).
-- 메뉴명/옵션명/가격은 테스트 데이터로 분리. 매장명은 `.env`.
-- 금지 버튼 클릭 차단 가드, 테스트 종료 시 테스트가 담은 상품만 삭제.
+- 구조와 실행 방법은 README.md 참고. Appium + Python + pytest, Screen Object.
+- **실행 결과: 10건 중 PASS 9건, FAIL 1건 (TC-07 스텝 3~5, 이슈 I-01 재현).** `docs/results.json` → PDF/엑셀 반영 완료.
+- 실행 후 단말 상태: 메가커피 메뉴 화면, 장바구니 0개, 화면 꺼짐 방지 원래 값(0)으로 복구.
+- 단말 실행 시 주의사항 (실제로 겪은 것):
+  - Appium 서버는 `ANDROID_HOME`이 필요하다. adb가 `C:\platform-tools`에 있으면 `ANDROID_HOME=C:\`로 띄운다.
+  - 실행 중 화면이 꺼지면 잠금 화면이 떠서 안전장치가 멈춘다. 사용자 허락을 받고 `adb shell svc power stayon usb`, 끝나면 `svc power stayon false`.
+  - 단말에 설정 앱이 열려 있으면 화면 전환 순간 그 창이 page source에 섞인다 → `core/app.py`의 `BACKGROUND_OK`로 제외 처리함.
+  - 앱 시작 직후에는 화면이 비어 있다 → 메뉴 진입 시 기다리도록 처리함.
+  - 옵션 목록은 빠르게 스와이프하면 관성으로 끝까지 넘어간다 → 스와이프 속도 1000으로 고정.
+- 다음 할 일 후보: TC-11, 12 수동 수행 후 `docs/results.json`에 직접 기입, 실행 리포트(pytest-html 등) 추가.
+- `.env`(gitignore)에 `DEVICE_UDID`, `STORE_NAME` 필요 (`.env.example` 참고).
 
 ## 4. 반드시 지킬 규칙
 

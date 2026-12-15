@@ -1,0 +1,121 @@
+{
+  "TC-ORDER-01": {
+    "date": "2026.12.15",
+    "tester": "자동화",
+    "steps": [
+      "PASS",
+      "PASS",
+      "PASS",
+      "PASS",
+      "PASS",
+      "PASS",
+      "PASS",
+      "PASS"
+    ]
+  },
+  "TC-ORDER-02": {
+    "date": "2026.12.15",
+    "tester": "자동화",
+    "steps": [
+      "PASS",
+      "PASS",
+      "PASS",
+      "PASS",
+      "PASS",
+      "PASS"
+    ]
+  },
+  "TC-ORDER-03": {
+    "date": "2026.12.15",
+    "tester": "자동화",
+    "steps": [
+      "PASS",
+      "PASS",
+      "PASS",
+      "PASS",
+      "PASS",
+      "PASS",
+      "PASS",
+      "PASS"
+    ]
+  },
+  "TC-ORDER-04": {
+    "date": "2026.12.15",
+    "tester": "자동화",
+    "steps": [
+      "PASS",
+      "PASS",
+      "PASS",
+      "PASS",
+      "PASS",
+      "PASS",
+      "PASS",
+      "PASS",
+      "PASS"
+    ]
+  },
+  "TC-ORDER-05": {
+    "date": "2026.12.15",
+    "tester": "자동화",
+    "steps": [
+      "PASS",
+      "PASS",
+      "PASS",
+      "PASS",
+      "PASS"
+    ]
+  },
+  "TC-ORDER-06": {
+    "date": "2026.12.15",
+    "tester": "자동화",
+    "steps": [
+      "PASS",
+      "PASS",
+      "PASS",
+      "PASS",
+      "PASS"
+    ]
+  },
+  "TC-ORDER-07": {
+    "date": "2026.12.15",
+    "tester": "자동화",
+    "steps": [
+      "PASS",
+      "PASS",
+      "FAIL",
+      "FAIL",
+      "FAIL"
+    ]
+  },
+  "TC-ORDER-08": {
+    "date": "2026.12.15",
+    "tester": "자동화",
+    "steps": [
+      "PASS",
+      "PASS",
+      "PASS",
+      "PASS",
+      "PASS"
+    ]
+  },
+  "TC-ORDER-09": {
+    "date": "2026.12.15",
+    "tester": "자동화",
+    "steps": [
+      "PASS",
+      "PASS",
+      "PASS",
+      "PASS",
+      "PASS"
+    ]
+  },
+  "TC-ORDER-10": {
+    "date": "2026.12.15",
+    "tester": "자동화",
+    "steps": [
+      "PASS",
+      "PASS",
+      "PASS"
+    ]
+  }
+}
