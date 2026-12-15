@@ -56,7 +56,8 @@
   - 단말에 설정 앱이 열려 있으면 화면 전환 순간 그 창이 page source에 섞인다 → `core/app.py`의 `BACKGROUND_OK`로 제외 처리함.
   - 앱 시작 직후에는 화면이 비어 있다 → 메뉴 진입 시 기다리도록 처리함.
   - 옵션 목록은 빠르게 스와이프하면 관성으로 끝까지 넘어간다 → 스와이프 속도 1000으로 고정.
-- 다음 할 일 후보: TC-11, 12 수동 수행 후 `docs/results.json`에 직접 기입, 실행 리포트(pytest-html 등) 추가.
+- TC-11, 12 수동 수행 PASS (2026-12-15, 사용자 수행) → results.json 기입 완료. 전체 12건 중 PASS 11, FAIL 1.
+- 다음 할 일 후보: 실행 리포트(pytest-html 등) 추가.
 - `.env`(gitignore)에 `DEVICE_UDID`, `STORE_NAME` 필요 (`.env.example` 참고).
 
 ## 4. 반드시 지킬 규칙

@@ -117,5 +117,23 @@
       "PASS",
       "PASS"
     ]
+  },
+  "TC-ORDER-11": {
+    "date": "2026.12.15",
+    "tester": "이태우",
+    "steps": [
+      "PASS",
+      "PASS",
+      "PASS"
+    ]
+  },
+  "TC-ORDER-12": {
+    "date": "2026.12.15",
+    "tester": "이태우",
+    "steps": [
+      "PASS",
+      "PASS",
+      "PASS"
+    ]
   }
 }
